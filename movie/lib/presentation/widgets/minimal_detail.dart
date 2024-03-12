@@ -62,12 +62,12 @@ class MinimalDetail extends StatelessWidget {
                                   fontWeight: FontWeight.bold,
                                 ),
                                 recognizer: TapGestureRecognizer()
-                                        ..onTap = () => {
+                                        ..onTap = () {
                                           Navigator.pushNamed(
                                             context,
                                             MovieDetailPage.routeName,
                                             arguments: movie.id,
-                                          )
+                                          );
                                         }),
                               ),
                           ),
@@ -156,17 +156,17 @@ class MinimalDetail extends StatelessWidget {
                   arguments: movie.id,
                 );
               },
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Row(
-                    children: const [
+                    children: [
                       Icon(Icons.info_outline, size: 16.0),
                       SizedBox(width: 8.0),
                       Text('Details & More'),
                     ],
                   ),
-                  const Icon(Icons.arrow_forward_ios_rounded, size: 16.0),
+                  Icon(Icons.arrow_forward_ios_rounded, size: 16.0),
                 ],
               ),
               style: TextButton.styleFrom(

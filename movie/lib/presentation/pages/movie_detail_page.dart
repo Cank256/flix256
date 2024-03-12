@@ -192,24 +192,23 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                       const SizedBox(width: 10.0),
                       ElevatedButton(
                         onPressed: () => showTrailer(widget.movie.videos),
-                        child: Row(
+                        child: const Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: const [
+                          children: [
                             Icon(Icons.play_circle, color: Colors.black, size: 15.0,),
                             SizedBox(width: 2.0),
                             Text(
                               'Trailer',
                               style: TextStyle(
                                 color: Colors.black,
-                                fontWeight: FontWeight.w800
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
                           ],
                         ),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
-                          minimumSize: const Size(50.0, 35.0,),
-                          maximumSize: const Size(110.0, 35.0),
+                          // Removed minimumSize and maximumSize 
                         ),
                       ),
                     ],
@@ -243,7 +242,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                         ),
                       ), 
                       builder: (context , player ) { 
-                        return Column(
+                        return const Column(
                           children: [],
                         );
                        },

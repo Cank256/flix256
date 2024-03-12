@@ -25,11 +25,11 @@ class TrailerView extends StatelessWidget {
             child: TextButton(
               key: Key(keyValue ?? '-'),
               onPressed: () => Navigator.pop(context),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Row(
-                    children: const [
+                    children: [
                       Icon(Icons.tv, size: 20.0),
                       SizedBox(width: 15.0),
                       Text(
@@ -40,11 +40,11 @@ class TrailerView extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const Icon(Icons.close_sharp, size: 16.0),
+                  Icon(Icons.close_sharp, size: 16.0),
                 ],
               ),
               style: TextButton.styleFrom(
-                primary: Colors.white,
+                backgroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16.0,
                   vertical: 16.0,

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:core/utils/exception.dart';
 import 'package:core/utils/urls.dart';
 import 'package:http/http.dart' as http;
-import 'package:intl/intl.dart';
 
 import '../models/media_image_model.dart';
 import '../models/tv_detail_response.dart';
