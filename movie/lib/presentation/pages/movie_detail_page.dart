@@ -191,12 +191,6 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                       ),
                       const SizedBox(width: 10.0),
                       ElevatedButton(
-                        // key: const Key('movieToWatchlist'),
-                        // onPressed: () {
-                        //   setState((){
-                        //     _trailerIsShowing = !_trailerIsShowing;
-                        //   });
-                        // },
                         onPressed: () => showTrailer(widget.movie.videos),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -215,7 +209,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
                           minimumSize: const Size(50.0, 35.0,),
-                          maximumSize: const Size(100.0, 35.0),
+                          maximumSize: const Size(110.0, 35.0),
                         ),
                       ),
                     ],
