@@ -1,7 +1,7 @@
 name: tv
 description: A new Flutter package project.
 version: 0.0.1
-homepage:
+homepage: '/'
 
 publish_to: 'none'
 
@@ -19,7 +19,7 @@ dependencies:
   equatable: ^2.0.3
   flutter:
     sdk: flutter
-  google_fonts: ^2.2.0
+  google_fonts: ^4.0.4
   intl: ^0.17.0
   provider: ^6.0.2
   shimmer: ^2.0.0

@@ -213,7 +213,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                           ],
                         ),
                         style: ElevatedButton.styleFrom(
-                          primary:Colors.white,
+                          backgroundColor: Colors.white,
                           minimumSize: const Size(50.0, 35.0,),
                           maximumSize: const Size(100.0, 35.0),
                         ),
@@ -312,7 +312,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                       ],
                     ),
                     style: ElevatedButton.styleFrom(
-                      primary:
+                      backgroundColor:
                           widget.isAddedToWatchlist ? Colors.grey[850] : Colors.white,
                       minimumSize: Size(
                         MediaQuery.of(context).size.width,
