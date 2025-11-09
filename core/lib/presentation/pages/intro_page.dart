@@ -9,7 +9,7 @@ class IntroPage extends StatefulWidget {
 
   static const routeName = '/intro';
 
-  const IntroPage({Key? key}) : super(key: key);
+  const IntroPage({super.key});
 
   @override
   _IntroPageState createState() => _IntroPageState();

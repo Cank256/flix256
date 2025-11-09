@@ -22,7 +22,7 @@ class MovieDetailPage extends StatefulWidget {
   static const routeName = '/movie-detail';
 
   final int id;
-  const MovieDetailPage({Key? key, required this.id}) : super(key: key);
+  const MovieDetailPage({super.key, required this.id});
 
   @override
   _MovieDetailPageState createState() => _MovieDetailPageState();
@@ -73,11 +73,11 @@ class MovieDetailContent extends StatefulWidget {
   final bool isAddedToWatchlist;
 
   const MovieDetailContent({
-    Key? key,
+    super.key,
     required this.movie,
     required this.recommendations,
     required this.isAddedToWatchlist,
-  }) : super(key: key);
+  });
 
   @override
   State<MovieDetailContent> createState() => _MovieDetailContentState();
@@ -151,7 +151,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                           borderRadius: BorderRadius.circular(4.0),
                         ),
                         child: Text(
-                          widget.movie.releaseDate.split('-')[1] + '-' + widget.movie.releaseDate.split('-')[0],
+                          '${widget.movie.releaseDate.split('-')[1]}-${widget.movie.releaseDate.split('-')[0]}',
                           // movie.releaseDate,
                           style: const TextStyle(
                             fontSize: 16.0,
@@ -192,6 +192,10 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                       const SizedBox(width: 10.0),
                       ElevatedButton(
                         onPressed: () => showTrailer(widget.movie.videos),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          // Removed minimumSize and maximumSize 
+                        ),
                         child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -205,10 +209,6 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                               ),
                             ),
                           ],
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          // Removed minimumSize and maximumSize 
                         ),
                       ),
                     ],
@@ -285,6 +285,14 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                         );
                       }
                     },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor:
+                          widget.isAddedToWatchlist ? Colors.grey[850] : Colors.white,
+                      minimumSize: Size(
+                        MediaQuery.of(context).size.width,
+                        42.0,
+                      ),
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -303,14 +311,6 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                           ),
                         ),
                       ],
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor:
-                          widget.isAddedToWatchlist ? Colors.grey[850] : Colors.white,
-                      minimumSize: Size(
-                        MediaQuery.of(context).size.width,
-                        42.0,
-                      ),
                     ),
                   ),
                   const SizedBox(height: 16.0),
@@ -366,7 +366,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
   String _showGenres(List<Genre> genres) {
     String result = '';
     for (var genre in genres) {
-      result += genre.name + ', ';
+      result += '${genre.name}, ';
     }
 
     if (result.isEmpty) {
@@ -449,6 +449,8 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                       child: CachedNetworkImage(
                         imageUrl: Urls.imageUrl(recommendation.posterPath!),
                         placeholder: (context, url) => Shimmer.fromColors(
+                          baseColor: Colors.grey[850]!,
+                          highlightColor: Colors.grey[800]!,
                           child: Container(
                             height: 170.0,
                             width: 120.0,
@@ -457,8 +459,6 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                           ),
-                          baseColor: Colors.grey[850]!,
-                          highlightColor: Colors.grey[800]!,
                         ),
                         errorWidget: (context, url, error) =>
                             const Icon(Icons.error),

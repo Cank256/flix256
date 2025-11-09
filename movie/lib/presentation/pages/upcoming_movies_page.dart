@@ -9,7 +9,7 @@ import '../widgets/item_card_list.dart';
 class UpcomingMoviesPage extends StatefulWidget {
   static const routeName = '/upcoming-movies';
 
-  const UpcomingMoviesPage({Key? key}) : super(key: key);
+  const UpcomingMoviesPage({super.key});
 
   @override
   _UpcomingMoviesPageState createState() => _UpcomingMoviesPageState();

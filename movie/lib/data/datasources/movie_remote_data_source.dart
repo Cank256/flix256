@@ -43,7 +43,7 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
     String todayFormatted = DateFormat('yyyy-MM-dd').format(today);
     DateTime sixMonthsFromNow = today.add(const Duration(hours: 4380));
     String sixMonthsFromNowFormatted = DateFormat('yyyy-MM-dd').format(sixMonthsFromNow);
-    var url = Urls.baseUrl+'/discover/movie?'+Urls.apiKey+'&primary_release_date.gte=$todayFormatted&primary_release_date.lte=$sixMonthsFromNowFormatted';
+    var url = '${Urls.baseUrl}/discover/movie?${Urls.apiKey}&primary_release_date.gte=$todayFormatted&primary_release_date.lte=$sixMonthsFromNowFormatted';
 
     // final response = await client.get(Uri.parse(Urls.upcomingMovies));
     final response = await client.get(Uri.parse(url));

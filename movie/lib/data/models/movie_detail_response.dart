@@ -57,7 +57,7 @@ class MovieDetailResponse extends Equatable {
         'title': title,
         'vote_average': voteAverage,
         'vote_count': voteCount,
-        'videos': videos != null ? videos!.toJson() : null,
+        'videos': videos?.toJson(),
         
       };
 

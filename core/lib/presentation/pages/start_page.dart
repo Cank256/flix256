@@ -10,7 +10,7 @@ class StartPage extends StatefulWidget {
 
   static const routeName = '/intro';
 
-  const StartPage({Key? key}) : super(key: key);
+  const StartPage({super.key});
 
   @override
   _StartPageState createState() => _StartPageState();
@@ -20,9 +20,9 @@ class _StartPageState extends State<StartPage> {
 
   Future checkFirstSeen() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    bool _seen = (prefs.getBool('seen') ?? false);
+    bool seen = (prefs.getBool('seen') ?? false);
 
-    if (_seen) {
+    if (seen) {
       Navigator.popAndPushNamed(context, HomePage.routeName);
     } else {
       await prefs.setBool('seen', true);

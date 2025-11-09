@@ -6,7 +6,7 @@ import '../bloc/search_bloc.dart';
 class TvSearchPage extends StatelessWidget {
   static const routeName = '/tv-search';
 
-  const TvSearchPage({Key? key}) : super(key: key);
+  const TvSearchPage({super.key});
 
   @override
   Widget build(BuildContext context) {
