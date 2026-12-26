@@ -7,7 +7,7 @@ import 'package:core/presentation/provider/home_notifier.dart';
 import 'package:core/styles/colors.dart';
 import 'package:core/styles/text_styles.dart';
 import 'package:core/utils/utils.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:movie/presentation/pages/movie_detail_page.dart';
 import 'package:movie/presentation/pages/popular_movies_page.dart';
@@ -120,6 +120,14 @@ class MyApp extends StatelessWidget {
             secondary: Colors.redAccent,
           ),
         ),
+        // Third-party widgets (shimmer, youtube_player_flutter, carousel_slider,
+        // etc.) still read theme and localizations from
+        // package:flutter/material.dart; bridge them to material_ui.
+        // The bridge is deprecated as a temporary migration aid; remove it
+        // once those dependencies import package:material_ui.
+        builder: (context, child) =>
+            // ignore: deprecated_member_use
+            MaterialUiCompatibilityBridge(child: child!),
         home: const StartPage(),
 
         // ChangeNotifierProvider<BottomNavigationBarProvider>(

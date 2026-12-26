@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:core/utils/urls.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/tv.dart';
 import '../pages/tv_detail_page.dart';
@@ -73,7 +73,7 @@ class MinimalDetail extends StatelessWidget {
                                   onPressed: () => Navigator.pop(context),
                                   style: TextButton.styleFrom(
                                     backgroundColor:
-                                        Colors.white.withOpacity(0.2),
+                                        Colors.white.withValues(alpha: 0.2),
                                     shape: RoundedRectangleBorder(
                                       borderRadius:
                                           BorderRadius.circular(1000.0),

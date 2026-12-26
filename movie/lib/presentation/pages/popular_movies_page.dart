@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/popular_movies_notifier.dart';
@@ -30,7 +30,7 @@ class _PopularMoviesPageState extends State<PopularMoviesPage> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Popular Movies'),
-        backgroundColor: Colors.black.withOpacity(0.6),
+        backgroundColor: Colors.black.withValues(alpha: 0.6),
         elevation: 0.0,
       ),
       body: Padding(

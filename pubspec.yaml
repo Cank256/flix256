@@ -28,7 +28,7 @@ dependencies:
   get_it: ^7.7.0
   google_fonts: ^6.0.0
   http: ^1.2.0
-  intl: ^0.19.0
+  intl: ^0.20.2
   introduction_screen: ^3.1.0
   movie:
     path: movie
@@ -43,6 +43,7 @@ dependencies:
   tv:
     path: tv
   youtube_player_flutter: ^9.0.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   bloc_test: ^9.1.0
