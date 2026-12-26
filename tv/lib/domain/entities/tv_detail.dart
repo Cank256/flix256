@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import 'genre.dart';
+import 'videos.dart';
 
 class TvDetail extends Equatable {
   final String? backdropPath;
@@ -14,6 +15,7 @@ class TvDetail extends Equatable {
   final String? posterPath;
   final double voteAverage;
   final int voteCount;
+  final Videos? videos;
 
   const TvDetail({
     required this.backdropPath,
@@ -27,6 +29,7 @@ class TvDetail extends Equatable {
     required this.posterPath,
     required this.voteAverage,
     required this.voteCount,
+    this.videos,
   });
 
   @override
@@ -42,5 +45,6 @@ class TvDetail extends Equatable {
         posterPath,
         voteAverage,
         voteCount,
+        videos,
       ];
 }

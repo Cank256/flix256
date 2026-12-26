@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/tv_detail.dart';
+import '../../domain/entities/videos.dart';
 import 'genre_model.dart';
 
 class TvDetailResponse extends Equatable {
@@ -15,6 +16,7 @@ class TvDetailResponse extends Equatable {
   final String? posterPath;
   final double voteAverage;
   final int voteCount;
+  final Videos? videos;
 
   const TvDetailResponse({
     required this.backdropPath,
@@ -28,6 +30,7 @@ class TvDetailResponse extends Equatable {
     required this.posterPath,
     required this.voteAverage,
     required this.voteCount,
+    this.videos,
   });
 
   factory TvDetailResponse.fromJson(Map<String, dynamic> json) =>
@@ -44,6 +47,7 @@ class TvDetailResponse extends Equatable {
         posterPath: json['poster_path'],
         voteAverage: json['vote_average'],
         voteCount: json['vote_count'],
+        videos: json['videos'] != null ? Videos.fromJson(json['videos']) : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -58,6 +62,7 @@ class TvDetailResponse extends Equatable {
         'poster_path': posterPath,
         'vote_average': voteAverage,
         'vote_count': voteCount,
+        if (videos != null) 'videos': videos!.toJson(),
       };
 
   TvDetail toEntity() => TvDetail(
@@ -72,6 +77,7 @@ class TvDetailResponse extends Equatable {
         posterPath: posterPath,
         voteAverage: voteAverage,
         voteCount: voteCount,
+        videos: videos,
       );
 
   @override
@@ -87,5 +93,6 @@ class TvDetailResponse extends Equatable {
         posterPath,
         voteAverage,
         voteCount,
+        videos,
       ];
 }
