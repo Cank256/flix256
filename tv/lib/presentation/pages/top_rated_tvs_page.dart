@@ -12,16 +12,18 @@ class TopRatedTvsPage extends StatefulWidget {
   const TopRatedTvsPage({super.key});
 
   @override
-  _TopRatedTvsPageState createState() => _TopRatedTvsPageState();
+  State<TopRatedTvsPage> createState() => _TopRatedTvsPageState();
 }
 
 class _TopRatedTvsPageState extends State<TopRatedTvsPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<TopRatedTvsNotifier>(context, listen: false)
-            .fetchTopRatedTvs());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<TopRatedTvsNotifier>(context, listen: false)
+          .fetchTopRatedTvs();
+    });
   }
 
   @override

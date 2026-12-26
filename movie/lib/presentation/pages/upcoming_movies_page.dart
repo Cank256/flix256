@@ -12,16 +12,18 @@ class UpcomingMoviesPage extends StatefulWidget {
   const UpcomingMoviesPage({super.key});
 
   @override
-  _UpcomingMoviesPageState createState() => _UpcomingMoviesPageState();
+  State<UpcomingMoviesPage> createState() => _UpcomingMoviesPageState();
 }
 
 class _UpcomingMoviesPageState extends State<UpcomingMoviesPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<UpcomingMoviesNotifier>(context, listen: false)
-            .fetchUpcomingMovies());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<UpcomingMoviesNotifier>(context, listen: false)
+          .fetchUpcomingMovies();
+    });
   }
 
   @override

@@ -21,7 +21,7 @@ class MainTvPage extends StatefulWidget {
   const MainTvPage({super.key});
 
   @override
-  _MainTvPageState createState() => _MainTvPageState();
+  State<MainTvPage> createState() => _MainTvPageState();
 }
 
 class _MainTvPageState extends State<MainTvPage> {
@@ -29,15 +29,15 @@ class _MainTvPageState extends State<MainTvPage> {
   void initState() {
     super.initState();
     Future.microtask(() {
-      Provider.of<TvListNotifier>(context, listen: false)
-          .fetchOnTheAirTvs()
-          .whenComplete(
-            () => Provider.of<TvImagesNotifier>(context, listen: false)
-                .fetchTvImages(
-                    Provider.of<TvListNotifier>(context, listen: false)
-                        .onTheAirTvs[0]
-                        .id),
-          );
+      if (!mounted) return;
+      final tvList = Provider.of<TvListNotifier>(context, listen: false);
+      final tvImages = Provider.of<TvImagesNotifier>(context, listen: false);
+      tvList.fetchOnTheAirTvs().whenComplete(() {
+        // Skip images when the request failed or returned no shows.
+        if (tvList.onTheAirTvs.isNotEmpty) {
+          tvImages.fetchTvImages(tvList.onTheAirTvs[0].id);
+        }
+      });
       // Provider.of<TvListNotifier>(context, listen: false).fetchShowingTodayTvs();
       Provider.of<TvListNotifier>(context, listen: false).fetchPopularTvs();
       Provider.of<TvListNotifier>(context, listen: false).fetchTopRatedTvs();

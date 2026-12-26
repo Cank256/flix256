@@ -20,7 +20,7 @@ class MainMoviePage extends StatefulWidget {
   const MainMoviePage({super.key});
 
   @override
-  _MainMoviePageState createState() => _MainMoviePageState();
+  State<MainMoviePage> createState() => _MainMoviePageState();
 }
 
 class _MainMoviePageState extends State<MainMoviePage> {
@@ -29,16 +29,16 @@ class _MainMoviePageState extends State<MainMoviePage> {
     super.initState();
 
     Future.microtask(() {
-      Provider.of<MovieListNotifier>(context, listen: false)
-          .fetchNowPlayingMovies()
-          .whenComplete(
-            () => Provider.of<MovieImagesNotifier>(context, listen: false)
-                .fetchMovieImages(
-              Provider.of<MovieListNotifier>(context, listen: false)
-                  .nowPlayingMovies[0]
-                  .id,
-            ),
-          );
+      if (!mounted) return;
+      final movieList = Provider.of<MovieListNotifier>(context, listen: false);
+      final movieImages =
+          Provider.of<MovieImagesNotifier>(context, listen: false);
+      movieList.fetchNowPlayingMovies().whenComplete(() {
+        // Skip images when the request failed or returned no movies.
+        if (movieList.nowPlayingMovies.isNotEmpty) {
+          movieImages.fetchMovieImages(movieList.nowPlayingMovies[0].id);
+        }
+      });
       Provider.of<MovieListNotifier>(context, listen: false)
           .fetchUpcomingMovies();
       Provider.of<MovieListNotifier>(context, listen: false)

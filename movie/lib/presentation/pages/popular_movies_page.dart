@@ -12,16 +12,18 @@ class PopularMoviesPage extends StatefulWidget {
   const PopularMoviesPage({super.key});
 
   @override
-  _PopularMoviesPageState createState() => _PopularMoviesPageState();
+  State<PopularMoviesPage> createState() => _PopularMoviesPageState();
 }
 
 class _PopularMoviesPageState extends State<PopularMoviesPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<PopularMoviesNotifier>(context, listen: false)
-            .fetchPopularMovies());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<PopularMoviesNotifier>(context, listen: false)
+          .fetchPopularMovies();
+    });
   }
 
   @override

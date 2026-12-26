@@ -12,16 +12,18 @@ class ShowingTodayTvsPage extends StatefulWidget {
   const ShowingTodayTvsPage({super.key});
 
   @override
-  _ShowingTodayTvsPageState createState() => _ShowingTodayTvsPageState();
+  State<ShowingTodayTvsPage> createState() => _ShowingTodayTvsPageState();
 }
 
 class _ShowingTodayTvsPageState extends State<ShowingTodayTvsPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<ShowingTodayTvsNotifier>(context, listen: false)
-            .fetchShowingTodayTvs());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<ShowingTodayTvsNotifier>(context, listen: false)
+          .fetchShowingTodayTvs();
+    });
   }
 
   @override

@@ -1,6 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movie/presentation/widgets/item_card_list.dart';
+
 import '../bloc/search_bloc.dart';
 
 class MovieSearchPage extends StatelessWidget {

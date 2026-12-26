@@ -24,7 +24,7 @@ class MovieDetailPage extends StatefulWidget {
   const MovieDetailPage({super.key, required this.id});
 
   @override
-  _MovieDetailPageState createState() => _MovieDetailPageState();
+  State<MovieDetailPage> createState() => _MovieDetailPageState();
 }
 
 class _MovieDetailPageState extends State<MovieDetailPage> {
@@ -33,6 +33,7 @@ class _MovieDetailPageState extends State<MovieDetailPage> {
   void initState() {
     super.initState();
     Future.microtask(() {
+      if (!mounted) return;
       Provider.of<MovieDetailNotifier>(context, listen: false)
           .fetchMovieDetail(widget.id);
       Provider.of<MovieDetailNotifier>(context, listen: false)
@@ -227,6 +228,8 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                                 listen: false)
                             .removeFromWatchlist(widget.movie);
                       }
+
+                      if (!context.mounted) return;
 
                       final message = Provider.of<MovieDetailNotifier>(context,
                               listen: false)

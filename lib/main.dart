@@ -7,8 +7,8 @@ import 'package:core/presentation/provider/home_notifier.dart';
 import 'package:core/styles/colors.dart';
 import 'package:core/styles/text_styles.dart';
 import 'package:core/utils/utils.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movie/presentation/pages/movie_detail_page.dart';
 import 'package:movie/presentation/pages/popular_movies_page.dart';
 import 'package:movie/presentation/pages/top_rated_movies_page.dart';
@@ -35,6 +35,7 @@ import 'package:tv/presentation/provider/tv_images_notifier.dart';
 import 'package:tv/presentation/provider/tv_list_notifier.dart';
 import 'package:tv/presentation/provider/tv_season_episodes_notifier.dart';
 import 'package:tv/presentation/provider/watchlist_tv_provider.dart';
+
 import 'injection.dart' as di;
 
 Future<void> main() async {
@@ -190,7 +191,7 @@ class BottomNavigationBarExample extends StatefulWidget {
   const BottomNavigationBarExample({super.key});
 
   @override
-  _BottomNavigationBarExampleState createState() =>
+  State<BottomNavigationBarExample> createState() =>
       _BottomNavigationBarExampleState();
 }
 

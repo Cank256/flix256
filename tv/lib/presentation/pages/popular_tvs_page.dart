@@ -12,16 +12,18 @@ class PopularTvsPage extends StatefulWidget {
   const PopularTvsPage({super.key});
 
   @override
-  _PopularTvsPageState createState() => _PopularTvsPageState();
+  State<PopularTvsPage> createState() => _PopularTvsPageState();
 }
 
 class _PopularTvsPageState extends State<PopularTvsPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<PopularTvsNotifier>(context, listen: false)
-            .fetchPopularTvs());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<PopularTvsNotifier>(context, listen: false)
+          .fetchPopularTvs();
+    });
   }
 
   @override

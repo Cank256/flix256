@@ -3,8 +3,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:core/styles/text_styles.dart';
 import 'package:core/utils/state_enum.dart';
 import 'package:core/utils/urls.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -22,7 +22,7 @@ class TvDetailPage extends StatefulWidget {
   const TvDetailPage({super.key, required this.id});
 
   @override
-  _TvDetailPageState createState() => _TvDetailPageState();
+  State<TvDetailPage> createState() => _TvDetailPageState();
 }
 
 class _TvDetailPageState extends State<TvDetailPage> {
@@ -30,6 +30,7 @@ class _TvDetailPageState extends State<TvDetailPage> {
   void initState() {
     super.initState();
     Future.microtask(() {
+      if (!mounted) return;
       Provider.of<TvDetailNotifier>(context, listen: false)
           .fetchTvDetail(widget.id);
       Provider.of<TvDetailNotifier>(context, listen: false)
@@ -249,6 +250,8 @@ class _TvDetailContentState extends State<TvDetailContent>
                                 listen: false)
                             .removeFromWatchlist(widget.tv);
                       }
+
+                      if (!context.mounted) return;
 
                       final message =
                           Provider.of<TvDetailNotifier>(context, listen: false)
