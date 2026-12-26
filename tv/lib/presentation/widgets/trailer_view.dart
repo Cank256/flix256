@@ -8,11 +8,11 @@ class TrailerView extends StatelessWidget {
 
 
   const TrailerView({
-    Key? key,
+    super.key,
     this.keyValue,
     this.closeKeyValue,
     required this.videoUrl,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +25,13 @@ class TrailerView extends StatelessWidget {
             child: TextButton(
               key: Key(keyValue ?? '-'),
               onPressed: () => Navigator.pop(context),
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 16.0,
+                ),
+              ),
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -42,13 +49,6 @@ class TrailerView extends StatelessWidget {
                   ),
                   Icon(Icons.close_sharp, size: 16.0),
                 ],
-              ),
-              style: TextButton.styleFrom(
-                backgroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 16.0,
-                ),
               ),
             ),
           ),

@@ -6,11 +6,11 @@ class SubHeading extends StatelessWidget {
   final String text;
   final Function() onSeeMoreTapped;
   const SubHeading({
-    Key? key,
+    super.key,
     this.valueKey,
     required this.text,
     required this.onSeeMoreTapped,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

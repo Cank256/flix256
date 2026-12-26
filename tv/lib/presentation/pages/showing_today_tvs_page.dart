@@ -9,7 +9,7 @@ import '../widgets/item_card_list.dart';
 class ShowingTodayTvsPage extends StatefulWidget {
   static const routeName = '/showing-today-tvs';
 
-  const ShowingTodayTvsPage({Key? key}) : super(key: key);
+  const ShowingTodayTvsPage({super.key});
 
   @override
   _ShowingTodayTvsPageState createState() => _ShowingTodayTvsPageState();
