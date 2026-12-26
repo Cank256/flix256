@@ -87,6 +87,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
 
   @override
   Widget build(BuildContext context) {
+    final trailerId = _trailerId(widget.movie.videos);
     return CustomScrollView(
       key: const Key('movieDetailScrollView'),
       slivers: [
@@ -191,96 +192,107 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                           letterSpacing: 1.2,
                         ),
                       ),
-                      if (_trailerId(widget.movie.videos) != null)
-                      ElevatedButton(
-                        onPressed: () => showTrailer(widget.movie.videos),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          // Removed minimumSize and maximumSize 
+                    ],
+                  ),
+
+                  const SizedBox(height: 20.0),
+                  Row(
+                    children: [
+                      if (trailerId != null) ...[
+                        Expanded(
+                          child: ElevatedButton(
+                            key: const Key('movieTrailer'),
+                            onPressed: () => TrailerView.open(context, trailerId),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              minimumSize: const Size.fromHeight(44.0),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.play_arrow_rounded, color: Colors.black),
+                                SizedBox(width: 6.0),
+                                Text(
+                                  'Trailer',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                         ),
-                        child: const Row(
+                        const SizedBox(width: 12.0),
+                      ],
+                      Expanded(
+                        child: ElevatedButton(
+                        key: const Key('movieToWatchlist'),
+                        onPressed: () async {
+                          if (!widget.isAddedToWatchlist) {
+                            await Provider.of<MovieDetailNotifier>(context,
+                                    listen: false)
+                                .addToWatchlist(widget.movie);
+                          } else {
+                            await Provider.of<MovieDetailNotifier>(context,
+                                    listen: false)
+                                .removeFromWatchlist(widget.movie);
+                          }
+
+                          if (!context.mounted) return;
+
+                          final message = Provider.of<MovieDetailNotifier>(context,
+                                  listen: false)
+                              .watchlistMessage;
+
+                          if (message ==
+                                  MovieDetailNotifier.watchlistAddSuccessMessage ||
+                              message ==
+                                  MovieDetailNotifier
+                                      .watchlistRemoveSuccessMessage) {
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(message)));
+                          } else {
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  content: Text(message),
+                                );
+                              },
+                            );
+                          }
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.grey[850],
+                          minimumSize: const Size.fromHeight(44.0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                        ),
+                        child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.play_circle, color: Colors.black, size: 15.0,),
-                            SizedBox(width: 2.0),
+                            Icon(
+                              widget.isAddedToWatchlist ? Icons.check : Icons.add,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(width: 8.0),
                             Text(
-                              'Trailer',
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontWeight: FontWeight.w800,
+                              widget.isAddedToWatchlist ? 'In Watchlist' : 'Watchlist',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 32.0),
-                  ElevatedButton(
-                    key: const Key('movieToWatchlist'),
-                    onPressed: () async {
-                      if (!widget.isAddedToWatchlist) {
-                        await Provider.of<MovieDetailNotifier>(context,
-                                listen: false)
-                            .addToWatchlist(widget.movie);
-                      } else {
-                        await Provider.of<MovieDetailNotifier>(context,
-                                listen: false)
-                            .removeFromWatchlist(widget.movie);
-                      }
-
-                      if (!context.mounted) return;
-
-                      final message = Provider.of<MovieDetailNotifier>(context,
-                              listen: false)
-                          .watchlistMessage;
-
-                      if (message ==
-                              MovieDetailNotifier.watchlistAddSuccessMessage ||
-                          message ==
-                              MovieDetailNotifier
-                                  .watchlistRemoveSuccessMessage) {
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text(message)));
-                      } else {
-                        showDialog(
-                          context: context,
-                          builder: (context) {
-                            return AlertDialog(
-                              content: Text(message),
-                            );
-                          },
-                        );
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor:
-                          widget.isAddedToWatchlist ? Colors.grey[850] : Colors.white,
-                      minimumSize: Size(
-                        MediaQuery.of(context).size.width,
-                        42.0,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        widget.isAddedToWatchlist
-                            ? const Icon(Icons.check, color: Colors.white)
-                            : const Icon(Icons.add, color: Colors.black),
-                        const SizedBox(width: 16.0),
-                        Text(
-                          widget.isAddedToWatchlist
-                              ? 'Added to watchlist'
-                              : 'Add to watchlist',
-                          style: TextStyle(
-                            color: widget.isAddedToWatchlist
-                                ? Colors.white
-                                : Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
+                    ],
                   ),
                   const SizedBox(height: 16.0),
                   Text(
@@ -368,19 +380,6 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
       }
     }
     return trailerKey;
-  }
-
-  Future<void> showTrailer(Videos? videos) async {
-    final videoId = _trailerId(videos);
-    if (videoId == null) return;
-    await showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          child: TrailerView(videoUrl: videoId),
-        );
-      }
-    );
   }
 
   Widget _showRecommendations() {

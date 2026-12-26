@@ -95,4 +95,26 @@ void main() {
       },
     );
   });
+
+  group('videos', () {
+    test('should parse appended videos and keep them on the entity', () {
+      final jsonMap = <String, dynamic>{
+        ...tTvDetailResponse.toJson(),
+        'videos': {
+          'results': [
+            {'key': 'abc123', 'type': 'Trailer', 'site': 'YouTube'},
+          ],
+        },
+      };
+
+      final entity = TvDetailResponse.fromJson(jsonMap).toEntity();
+
+      expect(entity.videos?.results?.single.key, 'abc123');
+      expect(entity.videos?.results?.single.type, 'Trailer');
+    });
+
+    test('should leave videos out of json when there are none', () {
+      expect(tTvDetailResponse.toJson().containsKey('videos'), isFalse);
+    });
+  });
 }

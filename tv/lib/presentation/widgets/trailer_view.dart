@@ -1,18 +1,31 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
+/// Plays a YouTube trailer on its own full-screen, landscape page.
+///
+/// Open it with [TrailerView.open]. Closing it (close button or back)
+/// returns to the previous page in portrait.
 class TrailerView extends StatefulWidget {
-  final String? keyValue;
-  final String? closeKeyValue;
+  /// YouTube video ID of the trailer.
   final String videoUrl;
-
 
   const TrailerView({
     super.key,
-    this.keyValue,
-    this.closeKeyValue,
     required this.videoUrl,
   });
+
+  static Future<void> open(BuildContext context, String videoId) {
+    return Navigator.of(context).push(
+      PageRouteBuilder<void>(
+        opaque: true,
+        barrierColor: Colors.black,
+        pageBuilder: (_, __, ___) => TrailerView(videoUrl: videoId),
+        transitionsBuilder: (_, animation, __, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
+    );
+  }
 
   @override
   State<TrailerView> createState() => _TrailerViewState();
@@ -26,57 +39,60 @@ class _TrailerViewState extends State<TrailerView> {
   );
 
   @override
+  void initState() {
+    super.initState();
+    SystemChrome.setPreferredOrientations(const [
+      DeviceOrientation.landscapeLeft,
+      DeviceOrientation.landscapeRight,
+    ]);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  }
+
+  @override
   void dispose() {
     _controller.close();
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    // Return to portrait, then release the lock so auto-rotate works again.
+    SystemChrome.setPreferredOrientations(const [DeviceOrientation.portraitUp])
+        .then((_) => Future<void>.delayed(const Duration(milliseconds: 600)))
+        .then((_) => SystemChrome.setPreferredOrientations(const []));
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height:350.0,
-      child: Column(
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: Stack(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: TextButton(
-              key: Key(widget.keyValue ?? '-'),
-              onPressed: () => Navigator.pop(context),
-              style: TextButton.styleFrom(
-                backgroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 16.0,
-                ),
-              ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.tv, size: 20.0),
-                      SizedBox(width: 15.0),
-                      Text(
-                        'Trailer',
-                        style: TextStyle(
-                          fontSize: 18.0,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Icon(Icons.close_sharp, size: 16.0),
-                ],
-              ),
+          Center(
+            child: YoutubePlayer(
+              controller: _controller,
+              backgroundColor: Colors.black,
+              // This page is already full screen and landscape.
+              autoFullScreen: false,
+              autoPlayWhenVisible: false,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.all(1.0),
-            child: YoutubePlayer(controller: _controller),
+          SafeArea(
+            child: Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: IconButton(
+                  key: const Key('closeTrailer'),
+                  tooltip: 'Close trailer',
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  style: IconButton.styleFrom(
+                    backgroundColor: Colors.black54,
+                  ),
+                  icon: const Icon(Icons.close, color: Colors.white),
+                ),
+              ),
+            ),
           ),
         ],
       ),
     );
   }
 }
-
-

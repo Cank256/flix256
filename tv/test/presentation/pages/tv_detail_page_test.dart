@@ -5,7 +5,10 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:provider/provider.dart';
 import 'package:tv/domain/entities/tv.dart';
+import 'package:tv/domain/entities/tv_detail.dart';
 import 'package:tv/domain/entities/tv_season_episode.dart';
+import 'package:tv/domain/entities/video_results.dart';
+import 'package:tv/domain/entities/videos.dart';
 import 'package:tv/presentation/pages/tv_detail_page.dart';
 import 'package:tv/presentation/provider/tv_detail_notifier.dart';
 import 'package:tv/presentation/provider/tv_season_episodes_notifier.dart';
@@ -107,7 +110,7 @@ void main() {
       when(mockNotifier.watchlistMessage).thenReturn('Added to watchlist');
 
       // act
-      final watchlistButton = find.byType(ElevatedButton);
+      final watchlistButton = find.byKey(const Key('tvToWatchlist'));
 
       await tester.pumpWidget(
         makeTestableWidget(const TvDetailPage(id: 1)),
@@ -144,7 +147,7 @@ void main() {
       when(mockNotifier.watchlistMessage).thenReturn('Failed');
 
       // act
-      final watchlistButton = find.byType(ElevatedButton);
+      final watchlistButton = find.byKey(const Key('tvToWatchlist'));
 
       await tester.pumpWidget(
         makeTestableWidget(const TvDetailPage(id: 1)),
@@ -164,4 +167,50 @@ void main() {
       expect(find.text('Failed'), equals(findsOneWidget));
     },
   );
+
+  void stubLoaded(TvDetail tv) {
+    when(mockNotifier.tvState).thenReturn(RequestState.loaded);
+    when(mockNotifier.tv).thenReturn(tv);
+    when(mockNotifier.recommendationsState).thenReturn(RequestState.loaded);
+    when(mockNotifier.recommendations).thenReturn(<Tv>[]);
+    when(mockTvSeasonEpisodesNotifier.seasonEpisodesState)
+        .thenReturn(RequestState.loaded);
+    when(mockTvSeasonEpisodesNotifier.seasonEpisodes)
+        .thenReturn(<TvSeasonEpisode>[]);
+    when(mockNotifier.isAddedToWatchlist).thenReturn(false);
+  }
+
+  testWidgets('trailer button should show when the tv has a trailer',
+      (WidgetTester tester) async {
+    stubLoaded(TvDetail(
+      backdropPath: testTvDetail.backdropPath,
+      episodeRunTime: testTvDetail.episodeRunTime,
+      firstAirDate: testTvDetail.firstAirDate,
+      genres: testTvDetail.genres,
+      id: testTvDetail.id,
+      name: testTvDetail.name,
+      numberOfSeasons: testTvDetail.numberOfSeasons,
+      overview: testTvDetail.overview,
+      posterPath: testTvDetail.posterPath,
+      voteAverage: testTvDetail.voteAverage,
+      voteCount: testTvDetail.voteCount,
+      videos: Videos(results: [Results(key: 'abc123', type: 'Trailer')]),
+    ));
+
+    await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+
+    expect(find.byKey(const Key('tvTrailer')), findsOneWidget);
+  });
+
+  testWidgets('trailer button should be hidden when the tv has no trailer',
+      (WidgetTester tester) async {
+    stubLoaded(testTvDetail);
+
+    await tester.pumpWidget(makeTestableWidget(const TvDetailPage(id: 1)));
+    await tester.pumpAndSettle(const Duration(milliseconds: 500));
+
+    expect(find.byKey(const Key('tvTrailer')), findsNothing);
+    expect(find.byKey(const Key('tvToWatchlist')), findsOneWidget);
+  });
 }

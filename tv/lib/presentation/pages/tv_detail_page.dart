@@ -11,9 +11,12 @@ import 'package:shimmer/shimmer.dart';
 import '../../domain/entities/genre.dart';
 import '../../domain/entities/tv.dart';
 import '../../domain/entities/tv_detail.dart';
+import '../../domain/entities/video_results.dart';
+import '../../domain/entities/videos.dart';
 import '../provider/tv_detail_notifier.dart';
 import '../provider/tv_season_episodes_notifier.dart';
 import '../widgets/minimal_detail.dart';
+import '../widgets/trailer_view.dart';
 
 class TvDetailPage extends StatefulWidget {
   static const routeName = '/tv-detail';
@@ -117,6 +120,7 @@ class _TvDetailContentState extends State<TvDetailContent>
 
   @override
   Widget build(BuildContext context) {
+    final trailerId = _trailerId(widget.tv.videos);
     return CustomScrollView(
       key: const Key('tvDetailScrollView'),
       slivers: [
@@ -239,71 +243,103 @@ class _TvDetailContentState extends State<TvDetailContent>
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16.0),
-                  ElevatedButton(
-                    key: const Key('tvToWatchlist'),
-                    onPressed: () async {
-                      if (!widget.isAddedToWatchlist) {
-                        await Provider.of<TvDetailNotifier>(context,
-                                listen: false)
-                            .addToWatchlist(widget.tv);
-                      } else {
-                        await Provider.of<TvDetailNotifier>(context,
-                                listen: false)
-                            .removeFromWatchlist(widget.tv);
-                      }
-
-                      if (!context.mounted) return;
-
-                      final message =
-                          Provider.of<TvDetailNotifier>(context, listen: false)
-                              .watchlistMessage;
-
-                      if (message ==
-                              TvDetailNotifier.watchlistAddSuccessMessage ||
-                          message ==
-                              TvDetailNotifier.watchlistRemoveSuccessMessage) {
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(SnackBar(content: Text(message)));
-                      } else {
-                        showDialog(
-                          context: context,
-                          builder: (context) {
-                            return AlertDialog(
-                              content: Text(message),
-                            );
-                          },
-                        );
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: widget.isAddedToWatchlist
-                          ? Colors.grey[850]
-                          : Colors.white,
-                      minimumSize: Size(
-                        MediaQuery.of(context).size.width,
-                        42.0,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        widget.isAddedToWatchlist
-                            ? const Icon(Icons.check, color: Colors.white)
-                            : const Icon(Icons.add, color: Colors.black),
-                        const SizedBox(width: 16.0),
-                        Text(
-                          widget.isAddedToWatchlist
-                              ? 'Added to watchlist'
-                              : 'Add to watchlist',
-                          style: TextStyle(
-                            color: widget.isAddedToWatchlist
-                                ? Colors.white
-                                : Colors.black,
+                  const SizedBox(height: 20.0),
+                  Row(
+                    children: [
+                      if (trailerId != null) ...[
+                        Expanded(
+                          child: ElevatedButton(
+                            key: const Key('tvTrailer'),
+                            onPressed: () => TrailerView.open(context, trailerId),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.white,
+                              minimumSize: const Size.fromHeight(44.0),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8.0),
+                              ),
+                            ),
+                            child: const Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.play_arrow_rounded, color: Colors.black),
+                                SizedBox(width: 6.0),
+                                Text(
+                                  'Trailer',
+                                  style: TextStyle(
+                                    color: Colors.black,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 12.0),
                       ],
-                    ),
+                      Expanded(
+                        child: ElevatedButton(
+                        key: const Key('tvToWatchlist'),
+                        onPressed: () async {
+                          if (!widget.isAddedToWatchlist) {
+                            await Provider.of<TvDetailNotifier>(context,
+                                    listen: false)
+                                .addToWatchlist(widget.tv);
+                          } else {
+                            await Provider.of<TvDetailNotifier>(context,
+                                    listen: false)
+                                .removeFromWatchlist(widget.tv);
+                          }
+
+                          if (!context.mounted) return;
+
+                          final message =
+                              Provider.of<TvDetailNotifier>(context, listen: false)
+                                  .watchlistMessage;
+
+                          if (message ==
+                                  TvDetailNotifier.watchlistAddSuccessMessage ||
+                              message ==
+                                  TvDetailNotifier.watchlistRemoveSuccessMessage) {
+                            ScaffoldMessenger.of(context)
+                                .showSnackBar(SnackBar(content: Text(message)));
+                          } else {
+                            showDialog(
+                              context: context,
+                              builder: (context) {
+                                return AlertDialog(
+                                  content: Text(message),
+                                );
+                              },
+                            );
+                          }
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.grey[850],
+                          minimumSize: const Size.fromHeight(44.0),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              widget.isAddedToWatchlist ? Icons.check : Icons.add,
+                              color: Colors.white,
+                            ),
+                            const SizedBox(width: 8.0),
+                            Text(
+                              widget.isAddedToWatchlist ? 'In Watchlist' : 'Watchlist',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16.0),
                   Text(
@@ -435,6 +471,17 @@ class _TvDetailContentState extends State<TvDetailContent>
     }
 
     return result.substring(0, result.length - 2);
+  }
+
+  // YouTube ID of the show's trailer, or null when it has none.
+  String? _trailerId(Videos? videos) {
+    String? trailerKey;
+    for (final result in videos?.results ?? const <Results>[]) {
+      if (result.type == 'Trailer' && result.key != null) {
+        trailerKey = result.key;
+      }
+    }
+    return trailerKey;
   }
 
   String _showEpisodeDuration(int runtime) {
