@@ -6,7 +6,7 @@ import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:movie/domain/entities/movie.dart';
 import 'package:movie/domain/usecases/get_now_playing_movies.dart';
-// import 'package:movie/domain/usecases/get_popular_movies.dart';
+import 'package:movie/domain/usecases/get_popular_movies.dart';
 import 'package:movie/domain/usecases/get_top_rated_movies.dart';
 import 'package:movie/domain/usecases/get_upcoming_movies.dart';
 import 'package:movie/presentation/provider/movie_list_notifier.dart';
@@ -16,13 +16,13 @@ import 'movie_list_notifier_test.mocks.dart';
 @GenerateMocks([
   GetNowPlayingMovies,
   GetUpcomingMovies,
-  // GetPopularMovies,
+  GetPopularMovies,
   GetTopRatedMovies,
 ])
 void main() {
   late int listenerCallCount;
   late MockGetNowPlayingMovies mockGetNowPlayingMovies;
-  // late MockGetUpcomingMovies mockGetUpcomingMovies;
+  late MockGetUpcomingMovies mockGetUpcomingMovies;
   late MockGetPopularMovies mockGetPopularMovies;
   late MockGetTopRatedMovies mockGetTopRatedMovies;
   late MovieListNotifier provider;
@@ -30,10 +30,9 @@ void main() {
   setUp(() {
     listenerCallCount = 0;
     mockGetNowPlayingMovies = MockGetNowPlayingMovies();
-    // mockGetUpcomingMovies = MockGetUpcomingMovies();
+    mockGetUpcomingMovies = MockGetUpcomingMovies();
     mockGetPopularMovies = MockGetPopularMovies();
     mockGetTopRatedMovies = MockGetTopRatedMovies();
-    var mockGetUpcomingMovies;
     provider = MovieListNotifier(
       getNowPlayingMovies: mockGetNowPlayingMovies,
       getUpcomingMovies: mockGetUpcomingMovies,
@@ -130,6 +129,41 @@ void main() {
         expect(listenerCallCount, equals(2));
       },
     );
+  });
+
+  group('upcoming movies', () {
+    test('initial state should be Empty', () {
+      expect(provider.upcomingMoviesState, equals(RequestState.empty));
+    });
+
+    test('should change movies when data is gotten successfully', () async {
+      // arrange
+      when(mockGetUpcomingMovies.execute())
+          .thenAnswer((_) async => Right(tMovieList));
+
+      // act
+      await provider.fetchUpcomingMovies();
+
+      // assert
+      verify(mockGetUpcomingMovies.execute());
+      expect(provider.upcomingMoviesState, equals(RequestState.loaded));
+      expect(provider.upcomingMovies, equals(tMovieList));
+      expect(listenerCallCount, equals(2));
+    });
+
+    test('should return server failure when error', () async {
+      // arrange
+      when(mockGetUpcomingMovies.execute()).thenAnswer(
+          (_) async => const Left(ServerFailure('Server failure')));
+
+      // act
+      await provider.fetchUpcomingMovies();
+
+      // assert
+      expect(provider.upcomingMoviesState, equals(RequestState.error));
+      expect(provider.message, equals('Server failure'));
+      expect(listenerCallCount, equals(2));
+    });
   });
 
   group('popular movies', () {
@@ -277,7 +311,4 @@ void main() {
       },
     );
   });
-}
-
-class MockGetUpcomingMovies {
 }

@@ -87,6 +87,7 @@ void main() {
           'title': 'Title',
           'vote_average': 1.0,
           'vote_count': 1,
+          'videos': null,
         };
         expect(result, equals(expectedJsonMap));
       },

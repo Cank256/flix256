@@ -4,19 +4,18 @@ import 'package:core/styles/text_styles.dart';
 import 'package:core/utils/state_enum.dart';
 import 'package:core/utils/urls.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
-import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import '../../domain/entities/genre.dart';
 import '../../domain/entities/movie.dart';
 import '../../domain/entities/movie_detail.dart';
+import '../../domain/entities/video_results.dart';
+import '../../domain/entities/videos.dart';
 import '../provider/movie_detail_notifier.dart';
 import '../widgets/minimal_detail.dart';
 import 'trailer_view.dart';
 
-bool _trailerIsShowing = false;
 
 class MovieDetailPage extends StatefulWidget {
   static const routeName = '/movie-detail';
@@ -190,6 +189,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                         ),
                       ),
                       const SizedBox(width: 10.0),
+                      if (_trailerId(widget.movie.videos) != null)
                       ElevatedButton(
                         onPressed: () => showTrailer(widget.movie.videos),
                         style: ElevatedButton.styleFrom(
@@ -214,42 +214,7 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                     ],
                   ),
 
-                  const SizedBox(height: 16.0),
-                  
-                  Visibility(
-                    visible: _trailerIsShowing,
-                    child: YoutubePlayerBuilder(
-                      onExitFullScreen: () {
-                        // The player forces portraitUp after exiting fullscreen. This overrides the behaviour.
-                        SystemChrome.setPreferredOrientations(DeviceOrientation.values);
-                      },
-                      player: YoutubePlayer(
-                        controller: YoutubePlayerController(
-                          initialVideoId: _trailerId(widget.movie.videos), //Add videoID.
-                          // initialVideoId: 'TbM-zWIkj_o',
-                          flags: const YoutubePlayerFlags(
-                            hideControls: false,
-                            controlsVisibleAtStart: true,
-                            autoPlay: true,
-                            mute: false,
-                            disableDragSeek: false,
-                          ),
-                        ),
-                        showVideoProgressIndicator: true,
-                        progressColors: const ProgressBarColors(
-                          playedColor: Colors.red,
-                          handleColor: Colors.redAccent,
-                        ),
-                      ), 
-                      builder: (context , player ) { 
-                        return const Column(
-                          children: [],
-                        );
-                       },
-                    )
-                  ),
-
-                  const SizedBox(height: 16.0),
+                  const SizedBox(height: 32.0),
                   ElevatedButton(
                     key: const Key('movieToWatchlist'),
                     onPressed: () async {
@@ -390,22 +355,21 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
   }
 
   //Get Trailer Video Youtube ID
-  String _trailerId(videos) {
-    // ignore: prefer_typing_uninitialized_variables
-    var finalResult;
-    for(var i = 0; i < videos.results.length; i++){
-      if(videos.results[i].type == 'Trailer'){
-        finalResult = videos.results[i];
+  // Returns null when the movie has no YouTube trailer.
+  String? _trailerId(Videos? videos) {
+    String? trailerKey;
+    for (final result in videos?.results ?? const <Results>[]) {
+      if (result.type == 'Trailer' && result.key != null) {
+        trailerKey = result.key;
       }
     }
-    
-    return finalResult.key.toString();
-    
+    return trailerKey;
   }
 
-  showTrailer(videos){
-    var videoId = _trailerId(videos);
-    return showDialog(
+  Future<void> showTrailer(Videos? videos) async {
+    final videoId = _trailerId(videos);
+    if (videoId == null) return;
+    await showDialog(
       context: context,
       builder: (BuildContext context) {
         return Dialog(
