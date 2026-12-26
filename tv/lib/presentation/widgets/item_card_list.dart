@@ -1,7 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:core/styles/text_styles.dart';
 import 'package:core/utils/urls.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/tv.dart';
 import '../pages/tv_detail_page.dart';
@@ -10,9 +10,9 @@ class ItemCard extends StatelessWidget {
   final Tv tv;
 
   const ItemCard({
-    Key? key,
+    super.key,
     required this.tv,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

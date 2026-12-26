@@ -18,19 +18,18 @@ Restore the package
 flutter pub get
 ```
 
-Run
+Add your TMDB API key ([get one here](https://www.themoviedb.org/settings/api)). The key is read at build time and is never committed:
 ```
-flutter run
+cp env.example.json env.json
+# then edit env.json and set TMDB_API_KEY
 ```
 
-To use your own TMDB API Key, you can edit this line on the file inside lib/common/urls.dart:
-```dart
-class Urls {
-  static const String baseUrl = 'https://api.themoviedb.org/3';
-  static const String apiKey = 'api_key=YOUR_API_KEY';
-  ...
-}
+Run
 ```
+flutter run --dart-define-from-file=env.json
+```
+
+`env.json` is gitignored. Pass the same flag to `flutter build` and `flutter test integration_test`.
 
 ## Core concepts this project used
 

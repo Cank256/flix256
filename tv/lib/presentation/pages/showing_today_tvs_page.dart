@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/showing_today_tvs_notifier.dart';
@@ -9,19 +9,21 @@ import '../widgets/item_card_list.dart';
 class ShowingTodayTvsPage extends StatefulWidget {
   static const routeName = '/showing-today-tvs';
 
-  const ShowingTodayTvsPage({Key? key}) : super(key: key);
+  const ShowingTodayTvsPage({super.key});
 
   @override
-  _ShowingTodayTvsPageState createState() => _ShowingTodayTvsPageState();
+  State<ShowingTodayTvsPage> createState() => _ShowingTodayTvsPageState();
 }
 
 class _ShowingTodayTvsPageState extends State<ShowingTodayTvsPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<ShowingTodayTvsNotifier>(context, listen: false)
-            .fetchShowingTodayTvs());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<ShowingTodayTvsNotifier>(context, listen: false)
+          .fetchShowingTodayTvs();
+    });
   }
 
   @override
@@ -30,7 +32,7 @@ class _ShowingTodayTvsPageState extends State<ShowingTodayTvsPage> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Showing Today'),
-        backgroundColor: Colors.black.withOpacity(0.6),
+        backgroundColor: Colors.black.withValues(alpha: 0.6),
         elevation: 0.0,
       ),
       body: Padding(

@@ -3,7 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:core/utils/state_enum.dart';
 import 'package:core/utils/urls.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -18,10 +18,10 @@ import 'showing_today_tvs_page.dart';
 import 'top_rated_tvs_page.dart';
 
 class MainTvPage extends StatefulWidget {
-  const MainTvPage({Key? key}) : super(key: key);
+  const MainTvPage({super.key});
 
   @override
-  _MainTvPageState createState() => _MainTvPageState();
+  State<MainTvPage> createState() => _MainTvPageState();
 }
 
 class _MainTvPageState extends State<MainTvPage> {
@@ -29,15 +29,15 @@ class _MainTvPageState extends State<MainTvPage> {
   void initState() {
     super.initState();
     Future.microtask(() {
-      Provider.of<TvListNotifier>(context, listen: false)
-          .fetchOnTheAirTvs()
-          .whenComplete(
-            () => Provider.of<TvImagesNotifier>(context, listen: false)
-                .fetchTvImages(
-                    Provider.of<TvListNotifier>(context, listen: false)
-                        .onTheAirTvs[0]
-                        .id),
-          );
+      if (!mounted) return;
+      final tvList = Provider.of<TvListNotifier>(context, listen: false);
+      final tvImages = Provider.of<TvImagesNotifier>(context, listen: false);
+      tvList.fetchOnTheAirTvs().whenComplete(() {
+        // Skip images when the request failed or returned no shows.
+        if (tvList.onTheAirTvs.isNotEmpty) {
+          tvImages.fetchTvImages(tvList.onTheAirTvs[0].id);
+        }
+      });
       // Provider.of<TvListNotifier>(context, listen: false).fetchShowingTodayTvs();
       Provider.of<TvListNotifier>(context, listen: false).fetchPopularTvs();
       Provider.of<TvListNotifier>(context, listen: false).fetchTopRatedTvs();
@@ -202,13 +202,13 @@ class _MainTvPageState extends State<MainTvPage> {
                   },
                   blendMode: BlendMode.dstIn,
                   child: Shimmer.fromColors(
+                    baseColor: Colors.grey[850]!,
+                    highlightColor: Colors.grey[800]!,
                     child: Container(
                       height: 300.0,
                       width: MediaQuery.of(context).size.width,
                       color: Colors.black,
                     ),
-                    baseColor: Colors.grey[850]!,
-                    highlightColor: Colors.grey[800]!,
                   ),
                 );
               }
@@ -243,6 +243,8 @@ class _MainTvPageState extends State<MainTvPage> {
                       return Padding(
                         padding: const EdgeInsets.only(right: 8.0),
                         child: Shimmer.fromColors(
+                          baseColor: Colors.grey[850]!,
+                          highlightColor: Colors.grey[800]!,
                           child: Container(
                             height: 170.0,
                             width: 120.0,
@@ -251,8 +253,6 @@ class _MainTvPageState extends State<MainTvPage> {
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                           ),
-                          baseColor: Colors.grey[850]!,
-                          highlightColor: Colors.grey[800]!,
                         ),
                       );
                     },
@@ -290,6 +290,8 @@ class _MainTvPageState extends State<MainTvPage> {
                       return Padding(
                         padding: const EdgeInsets.only(right: 8.0),
                         child: Shimmer.fromColors(
+                          baseColor: Colors.grey[850]!,
+                          highlightColor: Colors.grey[800]!,
                           child: Container(
                             height: 170.0,
                             width: 120.0,
@@ -298,8 +300,6 @@ class _MainTvPageState extends State<MainTvPage> {
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                           ),
-                          baseColor: Colors.grey[850]!,
-                          highlightColor: Colors.grey[800]!,
                         ),
                       );
                     },
@@ -337,6 +337,8 @@ class _MainTvPageState extends State<MainTvPage> {
                       return Padding(
                         padding: const EdgeInsets.only(right: 8.0),
                         child: Shimmer.fromColors(
+                          baseColor: Colors.grey[850]!,
+                          highlightColor: Colors.grey[800]!,
                           child: Container(
                             height: 170.0,
                             width: 120.0,
@@ -345,8 +347,6 @@ class _MainTvPageState extends State<MainTvPage> {
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                           ),
-                          baseColor: Colors.grey[850]!,
-                          highlightColor: Colors.grey[800]!,
                         ),
                       );
                     },

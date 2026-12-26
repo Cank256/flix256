@@ -3,8 +3,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:core/styles/text_styles.dart';
 import 'package:core/utils/state_enum.dart';
 import 'package:core/utils/urls.dart';
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -19,10 +19,10 @@ class TvDetailPage extends StatefulWidget {
   static const routeName = '/tv-detail';
 
   final int id;
-  const TvDetailPage({Key? key, required this.id}) : super(key: key);
+  const TvDetailPage({super.key, required this.id});
 
   @override
-  _TvDetailPageState createState() => _TvDetailPageState();
+  State<TvDetailPage> createState() => _TvDetailPageState();
 }
 
 class _TvDetailPageState extends State<TvDetailPage> {
@@ -30,6 +30,7 @@ class _TvDetailPageState extends State<TvDetailPage> {
   void initState() {
     super.initState();
     Future.microtask(() {
+      if (!mounted) return;
       Provider.of<TvDetailNotifier>(context, listen: false)
           .fetchTvDetail(widget.id);
       Provider.of<TvDetailNotifier>(context, listen: false)
@@ -69,12 +70,12 @@ class TvDetailContent extends StatefulWidget {
   final List<Tv> recommendations;
   final bool isAddedToWatchlist;
   const TvDetailContent({
-    Key? key,
+    super.key,
     required this.tv,
     required this.seasonNumber,
     required this.recommendations,
     required this.isAddedToWatchlist,
-  }) : super(key: key);
+  });
 
   @override
   State<TvDetailContent> createState() => _TvDetailContentState();
@@ -90,10 +91,28 @@ class _TvDetailContentState extends State<TvDetailContent>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(_onTabChanged);
     for (int i = 1; i <= widget.seasonNumber; i++) {
       _seasons.add(i);
     }
+  }
+
+  void _onTabChanged() {
+    if (!_tabController.indexIsChanging &&
+        _selectedIndex != _tabController.index) {
+      setState(() {
+        _selectedIndex = _tabController.index;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabController
+      ..removeListener(_onTabChanged)
+      ..dispose();
+    super.dispose();
   }
 
   @override
@@ -149,7 +168,10 @@ class _TvDetailContentState extends State<TvDetailContent>
                     ),
                   ),
                   const SizedBox(height: 8.0),
-                  Row(
+                  Wrap(
+                    spacing: 10.0,
+                    runSpacing: 8.0,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -168,8 +190,8 @@ class _TvDetailContentState extends State<TvDetailContent>
                           ),
                         ),
                       ),
-                      const SizedBox(width: 16.0),
                       Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(
                             Icons.star,
@@ -196,7 +218,6 @@ class _TvDetailContentState extends State<TvDetailContent>
                           ),
                         ],
                       ),
-                      const SizedBox(width: 16.0),
                       Text(
                         '${widget.tv.numberOfSeasons} Seasons',
                         style: const TextStyle(
@@ -206,7 +227,7 @@ class _TvDetailContentState extends State<TvDetailContent>
                           letterSpacing: 1.2,
                         ),
                       ),
-                      const SizedBox(width: 16.0),
+                      if (widget.tv.episodeRunTime.isNotEmpty)
                       Text(
                         _showEpisodeDuration(widget.tv.episodeRunTime[0]),
                         style: const TextStyle(
@@ -232,6 +253,8 @@ class _TvDetailContentState extends State<TvDetailContent>
                             .removeFromWatchlist(widget.tv);
                       }
 
+                      if (!context.mounted) return;
+
                       final message =
                           Provider.of<TvDetailNotifier>(context, listen: false)
                               .watchlistMessage;
@@ -253,6 +276,15 @@ class _TvDetailContentState extends State<TvDetailContent>
                         );
                       }
                     },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: widget.isAddedToWatchlist
+                          ? Colors.grey[850]
+                          : Colors.white,
+                      minimumSize: Size(
+                        MediaQuery.of(context).size.width,
+                        42.0,
+                      ),
+                    ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -271,15 +303,6 @@ class _TvDetailContentState extends State<TvDetailContent>
                           ),
                         ),
                       ],
-                    ),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: widget.isAddedToWatchlist
-                          ? Colors.grey[850]
-                          : Colors.white,
-                      minimumSize: Size(
-                        MediaQuery.of(context).size.width,
-                        42.0,
-                      ),
                     ),
                   ),
                   const SizedBox(height: 16.0),
@@ -331,14 +354,6 @@ class _TvDetailContentState extends State<TvDetailContent>
           ),
         ),
         Builder(builder: (context) {
-          _tabController.addListener(() {
-            if (!_tabController.indexIsChanging) {
-              setState(() {
-                _selectedIndex = _tabController.index;
-              });
-            }
-          });
-
           return _selectedIndex == 0
               ? SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 16.0),
@@ -395,14 +410,6 @@ class _TvDetailContentState extends State<TvDetailContent>
               : const SliverToBoxAdapter();
         }),
         Builder(builder: (context) {
-          _tabController.addListener(() {
-            if (!_tabController.indexIsChanging) {
-              setState(() {
-                _selectedIndex = _tabController.index;
-              });
-            }
-          });
-
           return _selectedIndex == 0
               ? SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
@@ -420,7 +427,7 @@ class _TvDetailContentState extends State<TvDetailContent>
   String _showGenres(List<Genre> genres) {
     String result = '';
     for (var genre in genres) {
-      result += genre.name + ', ';
+      result += '${genre.name}, ';
     }
 
     if (result.isEmpty) {
@@ -475,6 +482,8 @@ class _TvDetailContentState extends State<TvDetailContent>
                       child: CachedNetworkImage(
                         imageUrl: Urls.imageUrl(recommendation.posterPath!),
                         placeholder: (context, url) => Shimmer.fromColors(
+                          baseColor: Colors.grey[850]!,
+                          highlightColor: Colors.grey[800]!,
                           child: Container(
                             height: 170.0,
                             width: 120.0,
@@ -483,8 +492,6 @@ class _TvDetailContentState extends State<TvDetailContent>
                               borderRadius: BorderRadius.circular(8.0),
                             ),
                           ),
-                          baseColor: Colors.grey[850]!,
-                          highlightColor: Colors.grey[800]!,
                         ),
                         errorWidget: (context, url, error) =>
                             const Icon(Icons.error),

@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/popular_tvs_notifier.dart';
@@ -9,19 +9,21 @@ import '../widgets/item_card_list.dart';
 class PopularTvsPage extends StatefulWidget {
   static const routeName = '/popular-tvs';
 
-  const PopularTvsPage({Key? key}) : super(key: key);
+  const PopularTvsPage({super.key});
 
   @override
-  _PopularTvsPageState createState() => _PopularTvsPageState();
+  State<PopularTvsPage> createState() => _PopularTvsPageState();
 }
 
 class _PopularTvsPageState extends State<PopularTvsPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<PopularTvsNotifier>(context, listen: false)
-            .fetchPopularTvs());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<PopularTvsNotifier>(context, listen: false)
+          .fetchPopularTvs();
+    });
   }
 
   @override
@@ -30,7 +32,7 @@ class _PopularTvsPageState extends State<PopularTvsPage> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Popular Tvs'),
-        backgroundColor: Colors.black.withOpacity(0.6),
+        backgroundColor: Colors.black.withValues(alpha: 0.6),
         elevation: 0.0,
       ),
       body: Padding(

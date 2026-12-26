@@ -1,16 +1,16 @@
 import 'package:core/styles/text_styles.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SubHeading extends StatelessWidget {
   final String? valueKey;
   final String text;
   final Function() onSeeMoreTapped;
   const SubHeading({
-    Key? key,
+    super.key,
     this.valueKey,
     required this.text,
     required this.onSeeMoreTapped,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

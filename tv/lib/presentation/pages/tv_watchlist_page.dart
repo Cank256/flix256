@@ -1,12 +1,12 @@
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/watchlist_tv_provider.dart';
 import '../widgets/item_card_list.dart';
 
 class TvWatchlist extends StatelessWidget {
-  const TvWatchlist({Key? key}) : super(key: key);
+  const TvWatchlist({super.key});
 
   @override
   Widget build(BuildContext context) {

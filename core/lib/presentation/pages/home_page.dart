@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movie/presentation/pages/main_movie_page.dart';
 import 'package:provider/provider.dart';
 import 'package:tv/presentation/pages/main_tv_page.dart';
@@ -15,7 +15,7 @@ class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
@@ -45,7 +45,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
     );
     _colorTween = ColorTween(
       begin: Colors.transparent,
-      end: Colors.black.withOpacity(0.7),
+      end: Colors.black.withValues(alpha: 0.7),
     ).animate(_colorAnimationController);
   }
 
@@ -206,8 +206,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
               ),
               Transform(
                 transform: Matrix4.identity()
-                  ..translate(slide)
-                  ..scale(scale)
+                  ..translateByDouble(slide, 0.0, 0.0, 1.0)
+                  ..scaleByDouble(scale, scale, scale, 1.0)
                   ..rotateZ(rotate),
                 alignment: Alignment.centerLeft,
                 child: ClipRRect(

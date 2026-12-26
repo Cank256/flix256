@@ -1,5 +1,5 @@
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/tv.dart';
 import '../../domain/usecases/get_showing_today_tvs.dart';

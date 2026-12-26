@@ -3,7 +3,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:core/utils/state_enum.dart';
 import 'package:core/utils/urls.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -20,7 +20,7 @@ class MainMoviePage extends StatefulWidget {
   const MainMoviePage({super.key});
 
   @override
-  _MainMoviePageState createState() => _MainMoviePageState();
+  State<MainMoviePage> createState() => _MainMoviePageState();
 }
 
 class _MainMoviePageState extends State<MainMoviePage> {
@@ -29,16 +29,16 @@ class _MainMoviePageState extends State<MainMoviePage> {
     super.initState();
 
     Future.microtask(() {
-      Provider.of<MovieListNotifier>(context, listen: false)
-          .fetchNowPlayingMovies()
-          .whenComplete(
-            () => Provider.of<MovieImagesNotifier>(context, listen: false)
-                .fetchMovieImages(
-              Provider.of<MovieListNotifier>(context, listen: false)
-                  .nowPlayingMovies[0]
-                  .id,
-            ),
-          );
+      if (!mounted) return;
+      final movieList = Provider.of<MovieListNotifier>(context, listen: false);
+      final movieImages =
+          Provider.of<MovieImagesNotifier>(context, listen: false);
+      movieList.fetchNowPlayingMovies().whenComplete(() {
+        // Skip images when the request failed or returned no movies.
+        if (movieList.nowPlayingMovies.isNotEmpty) {
+          movieImages.fetchMovieImages(movieList.nowPlayingMovies[0].id);
+        }
+      });
       Provider.of<MovieListNotifier>(context, listen: false)
           .fetchUpcomingMovies();
       Provider.of<MovieListNotifier>(context, listen: false)

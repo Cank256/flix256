@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:introduction_screen/introduction_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import './home_page.dart';
 
@@ -12,7 +12,7 @@ class IntroPage extends StatefulWidget {
   const IntroPage({super.key});
 
   @override
-  _IntroPageState createState() => _IntroPageState();
+  State<IntroPage> createState() => _IntroPageState();
 }
 
 class _IntroPageState extends State<IntroPage> {

@@ -2,18 +2,20 @@ name: about
 description: A new Flutter package project.
 version: 0.0.1
 homepage:
+publish_to: none
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ^3.14.0
   flutter: ">=3.0.0"
 
 dependencies:
-  flutter:
-    sdk: flutter
-
-dev_dependencies:
   core:
     path: ../core
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+
+dev_dependencies:
   flutter_lints: ^4.0.0
   flutter_test:
     sdk: flutter

@@ -6,7 +6,7 @@ homepage: '/'
 publish_to: none
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: ^3.14.0
   flutter: ">=3.0.0"
 
 dependencies:
@@ -23,6 +23,7 @@ dependencies:
   tv:
     path: ../tv
 
+  material_ui: ^1.14.0
 dev_dependencies:
   bloc_test: ^9.1.0
   build_runner: ^2.4.0
@@ -31,6 +32,7 @@ dev_dependencies:
     sdk: flutter
   mockito: ^5.4.0
 
+  http: ^1.2.0
 flutter:
   # To add assets to your package, add an assets section, like this:
   # assets:

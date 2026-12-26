@@ -6,9 +6,10 @@ import 'package:core/presentation/pages/watchlist_page.dart';
 import 'package:core/presentation/provider/home_notifier.dart';
 import 'package:core/styles/colors.dart';
 import 'package:core/styles/text_styles.dart';
+import 'package:core/utils/urls.dart';
 import 'package:core/utils/utils.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:movie/presentation/pages/movie_detail_page.dart';
 import 'package:movie/presentation/pages/popular_movies_page.dart';
 import 'package:movie/presentation/pages/top_rated_movies_page.dart';
@@ -35,9 +36,17 @@ import 'package:tv/presentation/provider/tv_images_notifier.dart';
 import 'package:tv/presentation/provider/tv_list_notifier.dart';
 import 'package:tv/presentation/provider/tv_season_episodes_notifier.dart';
 import 'package:tv/presentation/provider/watchlist_tv_provider.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
+
 import 'injection.dart' as di;
 
 Future<void> main() async {
+  if (!Urls.hasApiKey) {
+    throw StateError(
+      'TMDB_API_KEY is not set. Copy env.example.json to env.json, add your '
+      'key, and run with --dart-define-from-file=env.json',
+    );
+  }
   di.init();
   runApp(const MyApp());
 }
@@ -119,7 +128,18 @@ class MyApp extends StatelessWidget {
           colorScheme: kColorScheme.copyWith(
             secondary: Colors.redAccent,
           ),
+          extensions: const [
+            YoutubePlayerTheme(progressBarActiveColor: Colors.red),
+          ],
         ),
+        // Third-party widgets (shimmer, youtube_player_flutter, carousel_slider,
+        // etc.) still read theme and localizations from
+        // package:flutter/material.dart; bridge them to material_ui.
+        // The bridge is deprecated as a temporary migration aid; remove it
+        // once those dependencies import package:material_ui.
+        builder: (context, child) =>
+            // ignore: deprecated_member_use
+            MaterialUiCompatibilityBridge(child: child!),
         home: const StartPage(),
 
         // ChangeNotifierProvider<BottomNavigationBarProvider>(
@@ -182,7 +202,7 @@ class BottomNavigationBarExample extends StatefulWidget {
   const BottomNavigationBarExample({super.key});
 
   @override
-  _BottomNavigationBarExampleState createState() =>
+  State<BottomNavigationBarExample> createState() =>
       _BottomNavigationBarExampleState();
 }
 

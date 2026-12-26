@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/top_rated_tvs_notifier.dart';
@@ -9,19 +9,21 @@ import '../widgets/item_card_list.dart';
 class TopRatedTvsPage extends StatefulWidget {
   static const routeName = '/top-rated-tvs';
 
-  const TopRatedTvsPage({Key? key}) : super(key: key);
+  const TopRatedTvsPage({super.key});
 
   @override
-  _TopRatedTvsPageState createState() => _TopRatedTvsPageState();
+  State<TopRatedTvsPage> createState() => _TopRatedTvsPageState();
 }
 
 class _TopRatedTvsPageState extends State<TopRatedTvsPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<TopRatedTvsNotifier>(context, listen: false)
-            .fetchTopRatedTvs());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<TopRatedTvsNotifier>(context, listen: false)
+          .fetchTopRatedTvs();
+    });
   }
 
   @override
@@ -30,7 +32,7 @@ class _TopRatedTvsPageState extends State<TopRatedTvsPage> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Top Rated Tvs'),
-        backgroundColor: Colors.black.withOpacity(0.6),
+        backgroundColor: Colors.black.withValues(alpha: 0.6),
         elevation: 0.0,
       ),
       body: Padding(

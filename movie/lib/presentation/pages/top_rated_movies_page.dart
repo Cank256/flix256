@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/top_rated_movies_notifier.dart';
@@ -12,16 +12,18 @@ class TopRatedMoviesPage extends StatefulWidget {
   const TopRatedMoviesPage({super.key});
 
   @override
-  _TopRatedMoviesPageState createState() => _TopRatedMoviesPageState();
+  State<TopRatedMoviesPage> createState() => _TopRatedMoviesPageState();
 }
 
 class _TopRatedMoviesPageState extends State<TopRatedMoviesPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<TopRatedMoviesNotifier>(context, listen: false)
-            .fetchTopRatedMovies());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<TopRatedMoviesNotifier>(context, listen: false)
+          .fetchTopRatedMovies();
+    });
   }
 
   @override
@@ -30,7 +32,7 @@ class _TopRatedMoviesPageState extends State<TopRatedMoviesPage> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Top Rated Movies'),
-        backgroundColor: Colors.black.withOpacity(0.6),
+        backgroundColor: Colors.black.withValues(alpha: 0.6),
         elevation: 0.0,
       ),
       body: Padding(

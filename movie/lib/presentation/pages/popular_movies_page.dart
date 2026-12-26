@@ -1,6 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:core/utils/state_enum.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/popular_movies_notifier.dart';
@@ -12,16 +12,18 @@ class PopularMoviesPage extends StatefulWidget {
   const PopularMoviesPage({super.key});
 
   @override
-  _PopularMoviesPageState createState() => _PopularMoviesPageState();
+  State<PopularMoviesPage> createState() => _PopularMoviesPageState();
 }
 
 class _PopularMoviesPageState extends State<PopularMoviesPage> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(() =>
-        Provider.of<PopularMoviesNotifier>(context, listen: false)
-            .fetchPopularMovies());
+    Future.microtask(() {
+      if (!mounted) return;
+      Provider.of<PopularMoviesNotifier>(context, listen: false)
+          .fetchPopularMovies();
+    });
   }
 
   @override
@@ -30,7 +32,7 @@ class _PopularMoviesPageState extends State<PopularMoviesPage> {
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         title: const Text('Popular Movies'),
-        backgroundColor: Colors.black.withOpacity(0.6),
+        backgroundColor: Colors.black.withValues(alpha: 0.6),
         elevation: 0.0,
       ),
       body: Padding(

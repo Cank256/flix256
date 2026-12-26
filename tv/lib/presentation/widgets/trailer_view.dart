@@ -1,18 +1,35 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
-class TrailerView extends StatelessWidget {
+class TrailerView extends StatefulWidget {
   final String? keyValue;
   final String? closeKeyValue;
   final String videoUrl;
 
 
   const TrailerView({
-    Key? key,
+    super.key,
     this.keyValue,
     this.closeKeyValue,
     required this.videoUrl,
-  }) : super(key: key);
+  });
+
+  @override
+  State<TrailerView> createState() => _TrailerViewState();
+}
+
+class _TrailerViewState extends State<TrailerView> {
+  late final YoutubePlayerController _controller =
+      YoutubePlayerController.fromVideoId(
+    videoId: widget.videoUrl,
+    autoPlay: true,
+  );
+
+  @override
+  void dispose() {
+    _controller.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +40,15 @@ class TrailerView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(10.0),
             child: TextButton(
-              key: Key(keyValue ?? '-'),
+              key: Key(widget.keyValue ?? '-'),
               onPressed: () => Navigator.pop(context),
+              style: TextButton.styleFrom(
+                backgroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 16.0,
+                ),
+              ),
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -43,33 +67,11 @@ class TrailerView extends StatelessWidget {
                   Icon(Icons.close_sharp, size: 16.0),
                 ],
               ),
-              style: TextButton.styleFrom(
-                backgroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 16.0,
-                ),
-              ),
             ),
           ),
           Padding(
             padding: const EdgeInsets.all(1.0),
-            child: YoutubePlayer(
-              controller: YoutubePlayerController(
-                initialVideoId: videoUrl, //Add videoID.
-                flags: const YoutubePlayerFlags(
-                  hideControls: false,
-                  controlsVisibleAtStart: true,
-                  autoPlay: true,
-                  mute: false,
-                ),
-              ),
-              showVideoProgressIndicator: true,
-              progressColors: const ProgressBarColors(
-                playedColor: Colors.red,
-                handleColor: Colors.redAccent,
-              ),
-            ),
+            child: YoutubePlayer(controller: _controller),
           ),
         ],
       ),
