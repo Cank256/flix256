@@ -90,10 +90,28 @@ class _TvDetailContentState extends State<TvDetailContent>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 2, vsync: this)
+      ..addListener(_onTabChanged);
     for (int i = 1; i <= widget.seasonNumber; i++) {
       _seasons.add(i);
     }
+  }
+
+  void _onTabChanged() {
+    if (!_tabController.indexIsChanging &&
+        _selectedIndex != _tabController.index) {
+      setState(() {
+        _selectedIndex = _tabController.index;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _tabController
+      ..removeListener(_onTabChanged)
+      ..dispose();
+    super.dispose();
   }
 
   @override
@@ -331,14 +349,6 @@ class _TvDetailContentState extends State<TvDetailContent>
           ),
         ),
         Builder(builder: (context) {
-          _tabController.addListener(() {
-            if (!_tabController.indexIsChanging) {
-              setState(() {
-                _selectedIndex = _tabController.index;
-              });
-            }
-          });
-
           return _selectedIndex == 0
               ? SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 16.0),
@@ -395,14 +405,6 @@ class _TvDetailContentState extends State<TvDetailContent>
               : const SliverToBoxAdapter();
         }),
         Builder(builder: (context) {
-          _tabController.addListener(() {
-            if (!_tabController.indexIsChanging) {
-              setState(() {
-                _selectedIndex = _tabController.index;
-              });
-            }
-          });
-
           return _selectedIndex == 0
               ? SliverPadding(
                   padding: const EdgeInsets.fromLTRB(16.0, 0.0, 16.0, 24.0),
