@@ -2,7 +2,11 @@ import 'package:intl/intl.dart';
 
 class Urls {
   static const String baseUrl = 'https://api.themoviedb.org/3';
-  static const String apiKey = 'api_key=REDACTED_TMDB_API_KEY';
+  /// TMDB API key, injected at build time so it never lives in source control.
+  /// Provide it with `--dart-define-from-file=env.json` (see env.example.json).
+  static const String tmdbApiKey = String.fromEnvironment('TMDB_API_KEY');
+  static const bool hasApiKey = tmdbApiKey != '';
+  static const String apiKey = 'api_key=$tmdbApiKey';
   
   /// Movies
   static const String nowPlayingMovies = '$baseUrl/movie/now_playing?$apiKey&lang=en';

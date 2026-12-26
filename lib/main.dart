@@ -6,6 +6,7 @@ import 'package:core/presentation/pages/watchlist_page.dart';
 import 'package:core/presentation/provider/home_notifier.dart';
 import 'package:core/styles/colors.dart';
 import 'package:core/styles/text_styles.dart';
+import 'package:core/utils/urls.dart';
 import 'package:core/utils/utils.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -40,6 +41,12 @@ import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import 'injection.dart' as di;
 
 Future<void> main() async {
+  if (!Urls.hasApiKey) {
+    throw StateError(
+      'TMDB_API_KEY is not set. Copy env.example.json to env.json, add your '
+      'key, and run with --dart-define-from-file=env.json',
+    );
+  }
   di.init();
   runApp(const MyApp());
 }

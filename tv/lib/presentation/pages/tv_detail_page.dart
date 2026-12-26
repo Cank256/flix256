@@ -168,7 +168,10 @@ class _TvDetailContentState extends State<TvDetailContent>
                     ),
                   ),
                   const SizedBox(height: 8.0),
-                  Row(
+                  Wrap(
+                    spacing: 10.0,
+                    runSpacing: 8.0,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -187,8 +190,8 @@ class _TvDetailContentState extends State<TvDetailContent>
                           ),
                         ),
                       ),
-                      const SizedBox(width: 16.0),
                       Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(
                             Icons.star,
@@ -215,7 +218,6 @@ class _TvDetailContentState extends State<TvDetailContent>
                           ),
                         ],
                       ),
-                      const SizedBox(width: 16.0),
                       Text(
                         '${widget.tv.numberOfSeasons} Seasons',
                         style: const TextStyle(
@@ -225,7 +227,7 @@ class _TvDetailContentState extends State<TvDetailContent>
                           letterSpacing: 1.2,
                         ),
                       ),
-                      const SizedBox(width: 16.0),
+                      if (widget.tv.episodeRunTime.isNotEmpty)
                       Text(
                         _showEpisodeDuration(widget.tv.episodeRunTime[0]),
                         style: const TextStyle(

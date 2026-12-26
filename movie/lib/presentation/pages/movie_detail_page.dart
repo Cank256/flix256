@@ -139,7 +139,10 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                     ),
                   ),
                   const SizedBox(height: 8.0),
-                  Row(
+                  Wrap(
+                    spacing: 10.0,
+                    runSpacing: 8.0,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -159,8 +162,8 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10.0),
                       Row(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
                           const Icon(
                             Icons.star,
@@ -179,7 +182,6 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                           const SizedBox(width: 4.0),
                         ],
                       ),
-                      const SizedBox(width: 5.0),
                       Text(
                         _showDuration(widget.movie.runtime),
                         style: const TextStyle(
@@ -189,7 +191,6 @@ class _MovieDetailContentState extends State<MovieDetailContent> {
                           letterSpacing: 1.2,
                         ),
                       ),
-                      const SizedBox(width: 10.0),
                       if (_trailerId(widget.movie.videos) != null)
                       ElevatedButton(
                         onPressed: () => showTrailer(widget.movie.videos),
