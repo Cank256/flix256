@@ -35,6 +35,7 @@ import 'package:tv/presentation/provider/tv_images_notifier.dart';
 import 'package:tv/presentation/provider/tv_list_notifier.dart';
 import 'package:tv/presentation/provider/tv_season_episodes_notifier.dart';
 import 'package:tv/presentation/provider/watchlist_tv_provider.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 
 import 'injection.dart' as di;
 
@@ -120,6 +121,9 @@ class MyApp extends StatelessWidget {
           colorScheme: kColorScheme.copyWith(
             secondary: Colors.redAccent,
           ),
+          extensions: const [
+            YoutubePlayerTheme(progressBarActiveColor: Colors.red),
+          ],
         ),
         // Third-party widgets (shimmer, youtube_player_flutter, carousel_slider,
         // etc.) still read theme and localizations from
