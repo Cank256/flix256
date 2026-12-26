@@ -280,9 +280,9 @@ class _TvDetailContentState extends State<TvDetailContent>
                       backgroundColor: widget.isAddedToWatchlist
                           ? Colors.grey[850]
                           : Colors.white,
-                      minimumSize: Size(
-                        MediaQuery.of(context).size.width,
-                        42.0,
+                      minimumSize: const Size.fromHeight(44.0),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8.0),
                       ),
                     ),
                     child: Row(
@@ -291,15 +291,16 @@ class _TvDetailContentState extends State<TvDetailContent>
                         widget.isAddedToWatchlist
                             ? const Icon(Icons.check, color: Colors.white)
                             : const Icon(Icons.add, color: Colors.black),
-                        const SizedBox(width: 16.0),
+                        const SizedBox(width: 8.0),
                         Text(
                           widget.isAddedToWatchlist
-                              ? 'Added to watchlist'
-                              : 'Add to watchlist',
+                              ? 'In Watchlist'
+                              : 'Watchlist',
                           style: TextStyle(
                             color: widget.isAddedToWatchlist
                                 ? Colors.white
                                 : Colors.black,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ],

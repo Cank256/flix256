@@ -107,7 +107,7 @@ void main() {
       when(mockNotifier.watchlistMessage).thenReturn('Added to watchlist');
 
       // act
-      final watchlistButton = find.byType(ElevatedButton);
+      final watchlistButton = find.byKey(const Key('tvToWatchlist'));
 
       await tester.pumpWidget(
         makeTestableWidget(const TvDetailPage(id: 1)),
@@ -144,7 +144,7 @@ void main() {
       when(mockNotifier.watchlistMessage).thenReturn('Failed');
 
       // act
-      final watchlistButton = find.byType(ElevatedButton);
+      final watchlistButton = find.byKey(const Key('tvToWatchlist'));
 
       await tester.pumpWidget(
         makeTestableWidget(const TvDetailPage(id: 1)),
